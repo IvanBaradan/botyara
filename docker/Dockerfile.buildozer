@@ -1,0 +1,42 @@
+FROM ubuntu:22.04
+
+ENV ANDROIDSDK /opt/android-sdk
+ENV ANDROIDNDK /opt/android-ndk
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+    build-essential \
+    python3 \
+    python3-pip \
+    python3-venv \
+    git \
+    openjdk-17-jdk \
+    unzip \
+    zip \
+    libffi-dev \
+    libssl-dev \
+    liblzma-dev \
+    libncurses5 \
+    libtinfo5 \
+    zlib1g-dev \
+    cmake \
+    pkg-config \
+    ant \
+    autotools-dev \
+    autoconf \
+    automake \
+    libtool \
+    m4 && \
+    rm -rf /var/lib/apt/lists/*
+
+RUN pip3 install --upgrade pip && \
+    pip3 install buildozer cython
+
+WORKDIR /workspace
+
+VOLUME ["/workspace"]
+
+CMD ["buildozer", "android", "debug"]
+
+

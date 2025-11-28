@@ -1,0 +1,26 @@
+<JarvisPanel>:
+    orientation: "vertical"
+    spacing: "12dp"
+    padding: "16dp"
+
+    TextInput:
+        id: input_box
+        hint_text: "Напишите команду (например, 'включи vpn')"
+        size_hint_y: None
+        height: "48dp"
+        multiline: False
+        on_text_validate: root.on_submit(self)
+
+    Button:
+        text: "Отправить"
+        size_hint_y: None
+        height: "48dp"
+        on_release: root.on_submit(input_box)
+
+    Label:
+        text: root.last_response
+        text_size: self.width, None
+        halign: "left"
+        valign: "top"
+
+
